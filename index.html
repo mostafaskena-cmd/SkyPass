@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyPass – Boarding Pass Maker</title>
+
+    <!-- Tailwind CSS v4 (Play CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome 7.3.0 (icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+    />
+
+    <!-- Google Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Design system: font + color palette (use these names in your classes) -->
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+        --color-navy: #0b2545; /* main text, dark backgrounds */
+        --color-azure: #1d6fe0; /* primary: logo, avatar, links */
+        --color-sunrise: #ff8a3d; /* accent: buttons, highlights */
+        --color-palm: #16a34a; /* success */
+        --color-ember: #dc2626; /* warning / error */
+        --color-mist: #eef3fb; /* page background */
+        --color-paper: #ffffff; /* cards */
+        --color-haze: #64748b; /* muted text */
+      }
+    </style>
+  </head>
+
+  <body class="bg-mist text-navy font-sans">
+    <!-- 1. Header -->
+
+    <header class="py-3 shadow-sm bg-white sticky top-0 w-full z-50">
+      <div
+        class="px-3 lg:px-0 flex justify-between max-w-6xl m-auto items-center"
+      >
+        <h2 class="text-azure text-2xl font-semibold cursor-pointer">
+          <span><i class="fa-solid fa-plane"></i></span>
+          SkyPass
+        </h2>
+        <div class="flex gap-4 items-center">
+          <p class="font-semibold hidden md:block" id="Guest">HI, Guest!</p>
+          <button
+            class="bg-sunrise py-2 px-3 rounded-full font-semibold text-lg hover:bg-navy hover:text-white"
+                        onclick="addNote()"
+
+          >
+            <span><i class="fa-solid fa-note-sticky"></i></span>
+            Add a note
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Main: left column (Your Trip) | right column (boarding pass + notes) -->
+    <main class="grid grid-cols-3 max-w-6xl m-auto gap-7 py-7 px-3 lg:px-0">
+      <!-- left side -->
+      <div class="col-span-3 lg:col-span-1">
+        <div class="shadow-md rounded-2xl overflow-hidden">
+          <img
+            src="images/panel-art.svg"
+            class="w-full md:h-[150px] lg:w-full object-cover"
+            alt="panel-art"
+          />
+          <div class="px-5 py-6 bg-white">
+            <h2 class="text-xl font-semibold">Your Trip</h2>
+            <p class="text-haze my-2">
+              Fill in your details and watch your boarding pass update
+            </p>
+
+            <button
+
+            class="w-full rounded-full bg-mist text-lg py-2 mt-2 hover:bg-azure hover:text-white font-semibold"
+            onclick="editName()"
+
+            >
+              <span><i class="fa-solid fa-user-pen"></i> </span> Edit name
+            </button>
+
+            <button
+              class="w-full rounded-full bg-mist py-2 text-lg mt-2 hover:bg-azure hover:text-white font-semibold"
+
+              onclick="editPath()"
+
+            >
+              <span><i class="fa-solid fa-route"></i> </span> Set route
+            </button>
+
+            <button
+              class="w-full rounded-full bg-mist py-2 text-lg mt-2 hover:bg-azure hover:text-white font-semibold"
+              onclick="editSeat()"
+            >
+              <span><i class="fa-solid fa-chair"></i> </span> Choose seat
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- right side  -->
+      <div class="col-span-3 lg:col-span-2 flex flex-col">
+        <!-- upper side  -->
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src="images/pass-banner.svg"
+            class="w-full object-cover h-[100px]"
+            alt="banner"
+          />
+
+          <div class="px-5 py-6 bg-white">
+            <!-- معلومات المسافر  -->
+            <span class="font-semibold text-haze tracking-wider"
+              >SkyPass Airlines · Boarding Pass</span
+            >
+            <div class="flex gap-3 items-center my-5">
+              <span
+                class="bg-azure w-15 h-15 text-white font-extrabold flex items-center justify-center text-xl rounded-full"
+                id="letters"
+              >
+                GP</span
+              >
+              <div>
+                <span class="text-haze font-semibold text-sm">PASSENGER</span>
+                <h2 class="font-bold text-xl" id="full">Guest Passenger</h2>
+              </div>
+            </div>
+            <!-- مسار الطايره  -->
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-haze text-sm">FROM</p>
+                <p class="text-5xl font-bold" id="startPath">CAI</p>
+              </div>
+
+              <span class="text-3xl text-sunrise"
+                ><i class="fa-solid fa-plane"></i>
+              </span>
+
+              <div>
+                <p class="text-haze text-sm text-end">TO</p>
+                <p class="text-5xl font-bold" id="endPath">DXB</p>
+              </div>
+            </div>
+
+            <!-- معلومات الطايره -->
+
+            <div class="grid grid-cols-4 my-5 border-b-2 border-dashed gap-2">
+              <div class="col-span-2 md:col-span-1">
+                <p class="text-haze text-sm">FLIGHT</p>
+                <p class="text-lg font-bold">SP 204</p>
+              </div>
+              <div class="col-span-2 md:col-span-1">
+                <p class="text-haze text-sm">GATE</p>
+                <p class="text-lg font-bold">B7</p>
+              </div>
+              <div class="col-span-2 md:col-span-1">
+                <p class="text-haze text-sm">SEAT</p>
+                <p class="text-lg font-bold" id="numberSeat">12A</p>
+              </div>
+              <div class="pb-5 col-span-2 md:col-span-1">
+                <p class="text-haze text-sm">BOARDING</p>
+                <p class="text-lg font-bold">14.30</p>
+              </div>
+            </div>
+
+            <img src="images/barcode.svg" class="w-70 m-auto" alt="" />
+          </div>
+        </div>
+
+        <!-- unnnder side right -->
+        <div class="bg-white mt-5 py-5 px-4 rounded-2xl shadow-lg">
+          <h2 class="text-xl font-bold">
+            <span class="text-azure"
+              ><i class="fa-solid fa-suitcase-rolling"></i>
+            </span>
+            Trip notes (<span id="countPosts">1</span>)
+          </h2>
+          <div  id="posts">
+
+            <div class="flex gap-3 bg-mist items-center rounded-2xl my-5"  >
+              <span class="text-sunrise text-md pl-3"
+              ><i class="fa-solid fa-note-sticky"></i>
+            </span>
+            <p class="py-3 pr-2 w-full text-md rounded-xl">
+              Window seat if possible, please.
+            </p>
+          </div>
+        </div>
+
+          <button
+            class="bg-azure px-5 py-2 rounded-full text-white font-bold text-lg hover:bg-navy"
+            onclick="addNote()"
+          >
+            Add a note
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. Footer -->
+    <footer class="bg-navy py-7 text-white text-md text-center">
+      <div class="flex gap-5 justify-center mb-3">
+        <span><i class="fa-brands fa-instagram"></i></span>
+        <span><i class="fa-brands fa-facebook"></i></span>
+        <span><i class="fa-brands fa-x-twitter"></i></span>
+      </div>
+      <p>© 2026 SkyPass. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
